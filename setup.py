@@ -35,6 +35,7 @@ setup(
     include_package_data=False,
     package_data={
         "mojo_opset.config": ["*.yaml"],
+        "mojo_opset.kernels.npu_a5_triton": ["c2_load_rows.ll"],
     },
     exclude_package_data={"": ["*.so", "*.pyd", "*.dll", "*.dylib"]},
     cmdclass={"build": PureBuild, "sdist": NoSourceDistribution},

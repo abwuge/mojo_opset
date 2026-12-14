@@ -214,6 +214,28 @@ operators:
             - tests/performance/modules/test_convolution.py
           950/performance:
             - tests/performance/modules/test_convolution.py
+  compressor_from_projected:
+    rules:
+      - paths:
+          - mojo_opset/functions/compressor.py
+          - mojo_opset/kernels/torch/compressor.py
+          - mojo_opset/kernels/npu_a5_triton/compressor.py
+          - mojo_opset/kernels/npu_a5_triton/c2_load_rows.ll
+        jobs:
+          950/triton:
+            - tests/functions/test_compressor_from_projected.py
+          950/performance:
+            - tests/performance/functions/test_compressor_from_projected.py
+      - paths:
+          - tests/functions/test_compressor_from_projected.py
+        jobs:
+          950/triton:
+            - tests/functions/test_compressor_from_projected.py
+      - paths:
+          - tests/performance/functions/test_compressor_from_projected.py
+        jobs:
+          950/performance:
+            - tests/performance/functions/test_compressor_from_projected.py
   dequant:
     rules:
       - paths:
